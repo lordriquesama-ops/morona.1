@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mirona Ma Hotel Manager</title>
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="description" content="Hotel Management System PWA" />
+    <link rel="manifest" href="/manifest.json" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f3f4f6;
+      }
+      /* Custom scrollbar for webkit */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1; 
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8; 
+      }
+
+      /* PRINT STYLES FOR POS / THERMAL PRINTERS */
+      @media print {
+        @page {
+          margin: 0;
+          size: 80mm auto; /* Explicitly tell printer driver the paper width */
+        }
+
+        html, body {
+          margin: 0;
+          padding: 0;
+          background-color: white;
+          width: 80mm; /* constrain layout width */
+          height: auto;
+        }
+
+        /* Hide everything by default */
+        body * {
+          visibility: hidden;
+          height: 0;
+          overflow: hidden;
+        }
+        
+        /* Unhide the receipt container */
+        #printable-receipt, #printable-receipt * {
+          visibility: visible;
+          height: auto;
+          overflow: visible;
+        }
+
+        #printable-receipt {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%; 
+          margin: 0;
+          padding: 5px 2px; /* Minimal padding for thermal paper */
+          background: white;
+          color: black !important;
+          font-family: 'Courier Prime', 'Courier New', monospace; /* Monospace aligns numbers better */
+          font-size: 11px; /* Slightly smaller for 80mm readability */
+          line-height: 1.2;
+          border: none;
+          box-shadow: none;
+        }
+
+        /* Ensure high contrast for thermal printing */
+        .text-gray-400, .text-gray-500, .text-gray-600, .text-indigo-600, .text-indigo-900, .text-red-600, .text-green-600 {
+          color: black !important;
+        }
+
+        /* Hide screen-only elements inside the receipt */
+        .print\:hidden {
+          display: none !important;
+        }
+
+        /* Ensure tables use full available width */
+        table {
+          width: 100%;
+          table-layout: fixed; /* Fix column widths to prevent blowout */
+        }
+        
+        /* Force text wrapping on thermal paper */
+        td, th, p, div, span {
+          word-wrap: break-word;
+          overflow-wrap: break-word;
+        }
+
+        /* Force block display for signature section to ensure it fits */
+        .signature-section {
+          display: block !important;
+          page-break-inside: avoid;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

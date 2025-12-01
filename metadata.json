@@ -1,0 +1,7 @@
+{
+  "name": "Mirona Ma Hotel",
+  "description": "A modern PWA Hotel Management System for Mirona Ma Hotel.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
